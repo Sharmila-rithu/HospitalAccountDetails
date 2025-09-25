@@ -1,0 +1,60 @@
+import java.util.Scanner;
+
+class Patient {
+    String name;
+    int age;
+    String gender;
+    String disease;
+    double billAmount;
+
+    public void inputDetails(Scanner scanner) {
+        System.out.print("Enter patient name: ");
+        name = scanner.nextLine();
+
+        System.out.print("Enter age: ");
+        age = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Enter gender: ");
+        gender = scanner.nextLine();
+
+        System.out.print("Enter disease/diagnosis: ");
+        disease = scanner.nextLine();
+
+        System.out.print("Enter billing amount: ");
+        billAmount = Double.parseDouble(scanner.nextLine());
+    }
+
+    public void displayDetails() {
+        System.out.println("\n--- Patient Account Details ---");
+        System.out.println("Name        : " + name);
+        System.out.println("Age         : " + age);
+        System.out.println("Gender      : " + gender);
+        System.out.println("Disease     : " + disease);
+        System.out.println("Bill Amount : ₹" + billAmount);
+        System.out.println("----------------------------------");
+    }
+}
+
+public class HospitalAccountDetails {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter number of patients: ");
+        int n = Integer.parseInt(scanner.nextLine());
+
+        Patient[] patients = new Patient[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEntering details for patient #" + (i + 1));
+            patients[i] = new Patient();
+            patients[i].inputDetails(scanner);
+        }
+
+        System.out.println("\n=== All Patients Account Summary ===");
+        for (int i = 0; i < n; i++) {
+            patients[i].displayDetails();
+        }
+
+        scanner.close();
+    }
+}
